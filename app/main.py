@@ -3,6 +3,11 @@ from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 from app.database import get_db
+from app.database import Base, engine
+from app.models import WebhookEvent
+
+Base.metadata.create_all(bind=engine)
+
 
 app = FastAPI()
 
