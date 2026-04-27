@@ -1,6 +1,9 @@
 from app.database import Base
 from sqlalchemy.orm import mapped_column, Mapped
-from sqlalchemy import String, Integer
+from sqlalchemy import String, Integer, DateTime
+from datetime import datetime
+
+
 
 class WebhookEvent(Base):
     __tablename__ = "webhook_events"
@@ -11,4 +14,5 @@ class WebhookEvent(Base):
     currency: Mapped[str] = mapped_column(String(3), nullable=False, default="NGN")
     customer_email: Mapped[str | None] = mapped_column(String(255))
     status: Mapped[str] = mapped_column(String(50), default="received")
+    processed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True, default=None)
     
