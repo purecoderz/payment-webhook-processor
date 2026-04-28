@@ -6,6 +6,7 @@ from app.database import get_db
 from app.database import Base, engine
 from app.models import WebhookEvent
 import app.schemas as ws
+from app.security import verify_signature
 
 # Base.metadata.create_all(bind=engine)
 
@@ -22,9 +23,8 @@ def check_db_health(db: Session=Depends(get_db)):
     
 
 
-@app.post("/webhooks", status_code=201, response_model=ws.WebhookEventResponse)
+@app.post("/webhooks", status_code=201, response_model=ws.WebhookEventResponse, dependencies=[Depends(verify_signature)])
 def create_webhook_event(payload:ws.WebhookEventCreate, db: Session=Depends(get_db)):
-    
     
     new_event = WebhookEvent(**payload.model_dump())
     db.add(new_event)

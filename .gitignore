@@ -5,3 +5,4 @@ __pycache__/
 *.db
 .pytest_cache/
 app/__pycache__/
+test/__pycache__
