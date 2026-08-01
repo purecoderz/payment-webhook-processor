@@ -39,7 +39,7 @@ payment-webhook-processor/
 
 ### 1. Clone & Create Virtual Environment
 ```bash
-git clone <https://github.com/purecoderz/payment-webhook-processor.git>
+git clone https://github.com/purecoderz/payment-webhook-processor.git
 cd payment-webhook-processor
 python3 -m venv .venv
 source .venv/bin/activate
